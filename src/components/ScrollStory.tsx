@@ -249,40 +249,49 @@ const popoutLayout = (f: Pick<Frame, "w" | "h" | "mobile">, k: number) => {
 /* hanging tag                                                         */
 /* ================================================================== */
 
+const TAG_PINK = "#ec5f8f";
+const TAG_ROSE = "#f8cfdc";
+const TAG_RASPBERRY = "#c2185b";
+
 const TagShape = ({ small = false }: { small?: boolean }) => {
   const w = small ? 96 : 116;
   const h = small ? 176 : 212;
   return (
     <div style={{ transformStyle: "preserve-3d" }}>
-      {[0, 180].map((face) => (
-        <div
-          key={face}
-          className={`${face ? "absolute inset-0" : "relative"} rounded-md flex flex-col items-center shadow-[0_30px_50px_-20px_rgba(60,30,15,0.6)]`}
-          style={{
-            width: w,
-            height: h,
-            background: face ? "hsl(var(--cream))" : "hsl(var(--cocoa))",
-            transform: `rotateY(${face}deg)`,
-            backfaceVisibility: "hidden",
-          }}
-        >
-          <div className="mt-3 w-3 h-3 rounded-full" style={{ background: face ? "rgba(60,30,15,.15)" : "rgba(255,240,225,.25)" }} />
+      {[0, 180].map((face) => {
+        const back = face === 180;
+        const ink = back ? TAG_RASPBERRY : "#fff6f8";
+        return (
           <div
-            className="flex-1 flex items-center justify-center font-display font-black tracking-tight"
+            key={face}
+            className={`${back ? "absolute inset-0" : "relative"} rounded-md flex flex-col items-center shadow-[0_30px_50px_-20px_rgba(150,30,70,0.55)]`}
             style={{
-              writingMode: "vertical-rl",
-              transform: "rotate(180deg)",
-              fontSize: small ? 34 : 42,
-              color: face ? "hsl(var(--cocoa))" : "hsl(var(--cream))",
+              width: w,
+              height: h,
+              background: back ? TAG_ROSE : `linear-gradient(160deg, #f27aa3, ${TAG_PINK} 55%, #d9467a)`,
+              transform: `rotateY(${face}deg)`,
+              backfaceVisibility: "hidden",
             }}
           >
-            {face ? "dolci" : "piacere"}
+            {/* punched hole */}
+            <div className="mt-3 w-3 h-3 rounded-full" style={{ background: back ? "rgba(194,24,91,.18)" : "rgba(255,255,255,.35)" }} />
+            <div
+              className="flex-1 flex items-center justify-center font-display font-black tracking-tight"
+              style={{
+                writingMode: "vertical-rl",
+                transform: "rotate(180deg)",
+                fontSize: small ? 34 : 42,
+                color: ink,
+              }}
+            >
+              {back ? "sweets" : "piacere"}
+            </div>
+            <div className="mb-3 text-[7px] uppercase tracking-[0.3em] font-body" style={{ color: ink, opacity: 0.6 }}>
+              handmade
+            </div>
           </div>
-          <div className="mb-3 text-[7px] uppercase tracking-[0.3em] font-body" style={{ color: face ? "rgba(60,30,15,.5)" : "rgba(255,240,225,.5)" }}>
-            handmade
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };
@@ -311,7 +320,7 @@ const HangingTag = ({ mode }: { mode: "start" | "end" }) => {
     <>
       <div ref={lift} className="absolute left-1/2 top-0 z-20 will-change-transform">
         <div className="tag-swing" style={{ transformOrigin: "50% 0", perspective: "800px" }}>
-          <div className="mx-auto w-px bg-cocoa/40" style={{ height: mode === "start" ? "34vh" : "30vh" }} />
+          <div className="mx-auto w-px bg-[#d9467a]/50" style={{ height: mode === "start" ? "34vh" : "30vh" }} />
           <div ref={spin} style={{ transformStyle: "preserve-3d", marginTop: -2 }}>
             <TagShape small={mode === "end"} />
           </div>
