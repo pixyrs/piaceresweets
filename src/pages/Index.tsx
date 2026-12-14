@@ -9,8 +9,7 @@ import p6 from "@/assets/coffee-beans.jpeg";
 import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import PriceBubble from "@/components/PriceBubble";
-import BuildYourBox from "@/components/BuildYourBox";
-import OrbitHero from "@/components/OrbitHero";
+import ScrollStory, { EndTag } from "@/components/ScrollStory";
 
 
 
@@ -166,20 +165,20 @@ const Index = () => {
 
 
       {/* NAV */}
-      <header className="absolute top-0 left-0 right-0 z-40 px-6 md:px-12 py-6 flex items-center justify-between">
-        <div className="font-display text-2xl tracking-wide text-cocoa">piacere</div>
-        <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-cocoa/80">
-          <a href="#menu" className="hover:text-terracotta transition-colors">{t("nav.menu")}</a>
-          <a href="#story" className="hover:text-terracotta transition-colors">{t("nav.story")}</a>
-          <a href="#request" className="hover:text-terracotta transition-colors">{t("nav.order")}</a>
+      <header className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between text-white mix-blend-difference">
+        <div className="font-display text-2xl font-black tracking-tight text-white">piacere</div>
+        <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-white/90">
+          <a href="#menu" className="hover:opacity-70 transition-colors">{t("nav.menu")}</a>
+          <a href="#story" className="hover:opacity-70 transition-colors">{t("nav.story")}</a>
+          <a href="#request" className="hover:opacity-70 transition-colors">{t("nav.order")}</a>
         </nav>
         <div className="flex items-center gap-5">
-          <LanguageSwitcher className="text-cocoa/80" />
+          <LanguageSwitcher className="text-white/90" />
           <a
             href="https://www.instagram.com/piaceresweets"
             target="_blank"
             rel="noreferrer"
-            className="text-cocoa hover:text-terracotta transition-colors"
+            className="text-white hover:opacity-70 transition-colors"
             aria-label="Instagram"
           >
             <Instagram className="w-5 h-5" />
@@ -187,162 +186,13 @@ const Index = () => {
         </div>
       </header>
 
-      {/* HERO — 3D candy orbit */}
-      <OrbitHero
-        sweets={menuIds.map((id, i) => ({ id, img: items[i].img, name: items[i].name, price: prices[id] }))}
+      {/* BRUNE-STYLE 3D SCROLL STORY */}
+      <ScrollStory
+        sweets={menuIds.map((id, i) => ({ id, img: items[i].img, name: items[i].name, desc: items[i].desc, price: prices[id] }))}
+        onAdd={(id) =>
+          setQuantities((q) => ({ ...q, [id]: (q[id] || 0) === 0 ? MIN_QTY : Math.min(999, (q[id] || 0) + MIN_QTY) }))
+        }
       />
-
-      {/* STORY */}
-      <section id="story" className="py-28 md:py-40 px-6 md:px-12 bg-gradient-cream">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-terracotta mb-8">{t("story.kicker")}</p>
-          <h2 className="font-display text-4xl md:text-6xl text-cocoa text-balance leading-tight">
-            {t("story.title")}
-          </h2>
-          <div className="w-px h-16 bg-cocoa/30 mx-auto my-10" />
-          <p className="font-body text-cocoa/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto whitespace-pre-line">
-            {t("story.body")}
-          </p>
-        </div>
-      </section>
-
-      {/* MENU */}
-      <section ref={menuRef} id="menu" className="relative py-28 md:py-40 px-6 md:px-12 bg-menu overflow-hidden">
-        {/* warm washes top & bottom for seamless blend */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cream/90 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream-deep to-transparent" />
-
-        {/* singular warm glow, gentle parallax */}
-        <div
-          className="pointer-events-none absolute -top-48 left-1/2 w-[60rem] h-[40rem] rounded-full bg-rose/25 blur-[120px] will-change-transform"
-          style={{ transform: `translate3d(calc(-50% + ${p * 20}px), ${p * -40}px, 0)` }}
-        />
-
-        {/* paper texture + grain */}
-        <div className="pointer-events-none absolute inset-0 bg-paper opacity-60" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-multiply bg-grain" />
-
-        {/* hairline editorial frame */}
-        
-
-        <div className="relative max-w-6xl mx-auto">
-          {/* Header */}
-          <header className="flex flex-col md:flex-row justify-between items-baseline mb-20 border-b border-cocoa/10 pb-10 reveal">
-            <div className="space-y-2">
-              <span className="block text-terracotta text-[10px] tracking-[0.25em] font-medium uppercase">{t("menu.kicker")}</span>
-              <h2 className="font-display text-5xl md:text-7xl text-cocoa font-light leading-none">
-                {t("menu.title")}
-              </h2>
-            </div>
-            <p className="mt-4 md:mt-0 font-display italic text-cocoa/60 text-lg max-w-[220px] md:text-right">
-              {t("menu.note")}
-            </p>
-          </header>
-
-          {/* Editorial asymmetric grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-y-24 md:gap-x-12 items-start">
-            {items.map((item, i) => {
-              const layouts = [
-                { wrap: "md:col-span-7", aspect: "aspect-[4/3]" },
-                { wrap: "md:col-span-4 md:col-start-9 md:mt-32", aspect: "aspect-[4/5]" },
-                { wrap: "md:col-span-5 md:-mt-20", aspect: "aspect-square" },
-                { wrap: "md:col-span-6 md:col-start-7", aspect: "aspect-[16/10]" },
-                { wrap: "md:col-span-5 md:-mt-12", aspect: "aspect-[4/5]" },
-                { wrap: "md:col-span-6 md:col-start-7 md:mt-16", aspect: "aspect-[4/5]" },
-              ];
-              const l = layouts[i];
-              const num = `N°0${i + 1}`;
-              const isLast = i === items.length - 1;
-              return (
-                <article
-                  key={i}
-                  className={`group menu-card ${l.wrap}`}
-                  style={{ animationDelay: `${i * 140}ms` }}
-                >
-                  <div className="float-3d relative bg-cream p-2 rounded-[2rem] shadow-elegant overflow-hidden" style={{ animationDelay: `${i * -1.1}s` }}>
-                    <img
-                      src={item.img}
-                      alt={item.name}
-                      width={1200}
-                      height={900}
-                      loading="lazy"
-                      className={`w-full ${l.aspect} object-cover rounded-[1.6rem] group-hover:scale-105 transition-all duration-[1200ms] ease-out`}
-                    />
-                  </div>
-                  {isLast ? (
-                    <div className="mt-8 flex gap-10 items-start">
-                      <span className="font-display italic text-terracotta text-5xl font-light leading-none opacity-25">0{i + 1}</span>
-
-                      <div>
-                        <h3 className="font-display text-2xl md:text-3xl text-cocoa mb-2">{item.name}</h3>
-                        <p className="font-display italic text-cocoa/70 text-base leading-relaxed max-w-sm">{item.desc}</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="mt-8 flex justify-between items-start gap-6">
-                      <div className="max-w-xs">
-                        <h3 className="font-display text-2xl md:text-3xl text-cocoa mb-3">{item.name}</h3>
-                        <p className="font-display italic text-cocoa/70 text-base leading-relaxed">{item.desc}</p>
-                      </div>
-                      <span className="font-display text-terracotta text-xs font-medium tracking-[0.25em] pt-1 shrink-0">{num}</span>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Atelier signature */}
-          <div className="mt-32 flex flex-col items-center reveal">
-            <div className="h-px w-24 bg-cocoa/15 mb-6" />
-            <span className="font-body text-cocoa/40 text-[9px] tracking-[0.3em] uppercase">Atelier Menu · MMXXVI</span>
-          </div>
-        </div>
-      </section>
-
-
-      {/* BUILD YOUR BOX */}
-      <BuildYourBox
-        sweets={menuIds.map((id, i) => ({ id, img: items[i].img, name: items[i].name, price: prices[id] }))}
-        onSend={(q) => {
-          setQuantities(Object.fromEntries(menuIds.map((id) => [id, q[id] || 0])));
-          setFeedback(null);
-          document.getElementById("request")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }}
-      />
-
-      {/* OCCASIONS */}
-      <section className="py-28 md:py-36 px-6 md:px-12 bg-cream-deep">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 reveal">
-            <p className="text-xs uppercase tracking-[0.4em] text-terracotta mb-4">{t("occasions.kicker")}</p>
-            <h2 className="font-display text-4xl md:text-6xl text-cocoa text-balance">{t("occasions.title")}</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {occasions.map((o, i) => (
-              <div
-                key={i}
-                className="reveal group p-8 rounded-3xl bg-cream border border-cocoa/10 hover:border-rose hover:shadow-elegant transition-all duration-500"
-                style={{ transitionDelay: `${i * 80}ms` }}
-              >
-                <div className="font-display italic text-terracotta text-sm mb-3">N°0{i + 1}</div>
-                <h3 className="font-display text-3xl text-cocoa mb-3 group-hover:text-rose transition-colors">{o.title}</h3>
-                <p className="font-body text-cocoa/70 text-sm leading-relaxed">{o.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      <section className="py-28 md:py-40 px-6 bg-gradient-warm">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="font-display italic text-3xl md:text-5xl text-cocoa leading-snug text-balance">
-            {t("quote.text")}
-          </p>
-          <p className="text-xs uppercase tracking-[0.4em] text-cocoa/60 mt-10">{t("quote.by")}</p>
-        </div>
-      </section>
 
       {/* ORDER / CONTACT */}
       <section id="order" className="py-28 md:py-40 px-6 md:px-12 bg-cocoa text-cream">
@@ -568,6 +418,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <EndTag />
 
       {/* FOOTER */}
 
