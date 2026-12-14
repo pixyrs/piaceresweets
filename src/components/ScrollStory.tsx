@@ -25,7 +25,8 @@ const useProgress = (ref: RefObject<HTMLElement>) => {
       const vh = window.innerHeight || 1;
       const total = r.height - vh;
       if (r.bottom < -vh || r.top > vh * 2) return; // off-screen: skip work
-      setP(clamp(total > 0 ? -r.top / total : 0));
+      const next = clamp(total > 0 ? -r.top / total : 0);
+      setP((prev) => (Math.abs(prev - next) < 0.0005 ? prev : next));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -56,8 +57,11 @@ const Scene = ({
   const ref = useRef<HTMLElement>(null);
   const p = useProgress(ref);
   return (
-    <section ref={ref} id={id} className="relative" style={{ height, background: bg }}>
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden" style={{ perspective: "1200px" }}>
+    <section ref={ref} id={id} className="relative" style={{ height, background: bg, contentVisibility: "auto" }}>
+      <div
+        className="sticky top-0 h-[100svh] w-full overflow-hidden"
+        style={{ perspective: "1200px", contain: "layout paint" }}
+      >
         {children(p)}
       </div>
     </section>
@@ -136,7 +140,11 @@ const WordScene = ({ p, sweets }: { p: number; sweets: StorySweet[] }) => {
       >
         <span
           className="font-display font-black text-cocoa leading-none tracking-[-0.06em] select-none"
-          style={{ fontSize: "26vw", transform: `scale(${1.25 - word * 0.25}) translateY(${(1 - word) * 6}vh)` }}
+          style={{
+            fontSize: "26vw",
+            transform: `scale(${1.25 - word * 0.25}) translateY(${(1 - word) * 6}vh)`,
+            willChange: "transform",
+          }}
         >
           piacere
         </span>
@@ -160,9 +168,10 @@ const WordScene = ({ p, sweets }: { p: number; sweets: StorySweet[] }) => {
               transform: `translate3d(${spot.x}vw, ${y}vh, ${i % 2 ? 80 : -40}px) rotate(${spot.r + (1 - f) * 160 + p * 40 * (i % 2 ? 1 : -1)}deg) rotateY(${(p - 0.5) * 50}deg)`,
               opacity: 1 - out,
               zIndex: i % 2 ? 3 : 1,
+              willChange: "transform, opacity",
             }}
           >
-            <img src={s.img} alt={s.name} className="w-full h-full object-cover rounded-full shadow-[0_30px_40px_-18px_hsl(var(--cocoa)/0.55)]" />
+            <img src={s.img} alt={s.name} decoding="async" className="w-full h-full object-cover rounded-full shadow-[0_30px_40px_-18px_hsl(var(--cocoa)/0.55)]" />
           </div>
         );
       })}
@@ -207,6 +216,9 @@ export const FLAVOURS: Flavour[] = [
   { word: "Luna", id: "crescents", bg: "#f3ecd9", ink: "#b8862f", particle: "moon", card: "#ffffff" },
   { word: "Caffè", id: "coffee-beans", bg: "#2a1a13", ink: "#e8d5bd", particle: "bean", card: "#f6efe6" },
 ];
+
+const PARTICLE_COUNT =
+  typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches ? 8 : 12;
 
 const rand = (seed: number) => {
   const x = Math.sin(seed * 999.7) * 10000;
@@ -312,7 +324,7 @@ const FlavourScene = ({
   const tilt = (p - 0.5) * -40;
   const dark = flavour.particle === "bean";
 
-  const particles = Array.from({ length: 14 }, (_, i) => {
+  const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
     const r1 = rand(index * 31 + i);
     const r2 = rand(index * 17 + i * 3);
     const r3 = rand(index * 7 + i * 11);
@@ -336,6 +348,7 @@ const FlavourScene = ({
             fontSize: flavour.word.length > 5 ? "21vw" : "27vw",
             transform: `translateX(${wordShift}vw) scale(${0.9 + enter * 0.1})`,
             opacity: enter * (1 - exit),
+            willChange: "transform, opacity",
           }}
         >
           {flavour.word}
@@ -353,7 +366,7 @@ const FlavourScene = ({
             transform: `translate3d(-50%, ${(0.5 - p) * 120 * pt.depth}vh, ${(pt.depth - 0.8) * 200}px) rotate(${pt.rot + p * 260 * pt.depth}deg) rotateX(${p * 180 * pt.depth}deg)`,
             opacity: (1 - exit) * clamp(enter * 1.4),
             zIndex: pt.depth > 1 ? 6 : 1,
-            filter: pt.depth < 0.6 ? "blur(1.5px)" : undefined,
+            willChange: "transform, opacity",
           }}
         >
           <ParticleShape kind={flavour.particle} size={pt.size * (0.6 + pt.depth * 0.5)} />
@@ -368,6 +381,7 @@ const FlavourScene = ({
           transform: `translate(-50%, -50%) translateY(${(1 - enter) * 40 + (0.5 - p) * 10 + exit * -40}vh) rotateY(${tilt}deg) rotateX(${8 - p * 10}deg) rotateZ(${(p - 0.5) * 6}deg)`,
           opacity: 1 - exit,
           transformStyle: "preserve-3d",
+          willChange: "transform, opacity",
         }}
       >
         <div

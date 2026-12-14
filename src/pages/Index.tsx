@@ -1,11 +1,11 @@
 import { ChevronDown, Globe, Instagram, Mail, MapPin } from "lucide-react";
-import { FormEvent, useEffect, useRef, useState } from "react";
-import p1 from "@/assets/pastry-1.jpg";
-import p2 from "@/assets/pastry-2.jpg";
-import p3 from "@/assets/pastry-3.jpg";
-import p4 from "@/assets/pastry-4.jpg";
-import p5 from "@/assets/walnuts.jpeg";
-import p6 from "@/assets/coffee-beans.jpeg";
+import { FormEvent, useEffect, useState } from "react";
+import p1 from "@/assets/pastry-1.webp";
+import p2 from "@/assets/pastry-2.webp";
+import p3 from "@/assets/pastry-3.webp";
+import p4 from "@/assets/pastry-4.webp";
+import p5 from "@/assets/walnuts.webp";
+import p6 from "@/assets/coffee-beans.webp";
 import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import PriceBubble from "@/components/PriceBubble";
@@ -24,30 +24,6 @@ const Index = () => {
     { img: p6, name: t("menu.6.name"), desc: t("menu.6.desc") },
   ];
 
-
-  // Parallax progress (-1 → 1) for the menu section orbs
-  const menuRef = useRef<HTMLElement | null>(null);
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = menuRef.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const vh = window.innerHeight || 1;
-        const prog = 1 - (r.top + r.height / 2) / (vh / 2 + r.height / 2);
-        setP(Math.max(-1.2, Math.min(1.2, prog)));
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
 
   // Scroll-reveal observer
   useEffect(() => {
@@ -165,7 +141,7 @@ const Index = () => {
 
 
       {/* NAV */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between text-white mix-blend-difference">
+      <header className="fixed top-3 left-3 right-3 md:top-4 md:left-8 md:right-8 z-50 px-5 md:px-8 py-2.5 rounded-full flex items-center justify-between text-white bg-cocoa/90 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]">
         <div className="font-display text-2xl font-black tracking-tight text-white">piacere</div>
         <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-white/90">
           <a href="#menu" className="hover:opacity-70 transition-colors">{t("nav.menu")}</a>

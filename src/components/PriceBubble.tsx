@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 
 const prices = [
@@ -19,13 +19,20 @@ const labels = {
 const PriceBubble = () => {
   const { lang } = useLang();
   const [open, setOpen] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
+  const bubbleRef = useRef<HTMLButtonElement>(null);
 
+  // Drift the bubble with the scroll by writing the style directly,
+  // so scrolling never re-renders this component.
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setScrollY(window.scrollY));
+      raf = requestAnimationFrame(() => {
+        const el = bubbleRef.current;
+        if (!el) return;
+        const y = window.scrollY;
+        el.style.transform = `translateY(${Math.sin(y / 180) * 14}px) rotate(${Math.sin(y / 260) * 4}deg)`;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -34,8 +41,6 @@ const PriceBubble = () => {
     };
   }, []);
 
-  const drift = Math.sin(scrollY / 180) * 14;
-  const rot = Math.sin(scrollY / 260) * 4;
 
   const L = labels[lang] ?? labels.en;
 
@@ -92,6 +97,7 @@ const PriceBubble = () => {
 
       {/* Floating Bubble */}
       <button
+        ref={bubbleRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={L.kicker}
@@ -100,7 +106,7 @@ const PriceBubble = () => {
         style={{
           boxShadow:
             "0 14px 30px -8px hsl(20 60% 10% / 0.55), inset 0 -6px 12px hsl(15 70% 8% / 0.5), inset 0 4px 8px hsl(30 50% 60% / 0.25)",
-          transform: `translateY(${drift}px) rotate(${rot}deg)`,
+          willChange: "transform",
           transition: "transform 0.6s cubic-bezier(0.4,0,0.2,1), scale 0.3s",
         }}
       >
