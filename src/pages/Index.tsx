@@ -10,6 +10,7 @@ import p6 from "@/assets/coffee-beans.jpeg";
 import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import PriceBubble from "@/components/PriceBubble";
+import BuildYourBox from "@/components/BuildYourBox";
 
 
 
@@ -83,6 +84,14 @@ const Index = () => {
 
   const menuIds = ["donuts", "truffle-roll", "crescents", "peaches", "walnuts", "coffee-beans"];
   const MIN_QTY = 10;
+  const prices: Record<string, number> = {
+    donuts: 0.5,
+    "truffle-roll": 0.6,
+    crescents: 0.6,
+    peaches: 0.5,
+    walnuts: 0.4,
+    "coffee-beans": 0.4,
+  };
   const [form, setForm] = useState({ name: "", email: "", phone: "", occasion: "", date: "", message: "" });
   const [quantities, setQuantities] = useState<Record<string, number>>(
     Object.fromEntries(menuIds.map((id) => [id, 0])),
@@ -316,6 +325,16 @@ const Index = () => {
         </div>
       </section>
 
+
+      {/* BUILD YOUR BOX */}
+      <BuildYourBox
+        sweets={menuIds.map((id, i) => ({ id, img: items[i].img, name: items[i].name, price: prices[id] }))}
+        onSend={(q) => {
+          setQuantities(Object.fromEntries(menuIds.map((id) => [id, q[id] || 0])));
+          setFeedback(null);
+          document.getElementById("request")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
 
       {/* OCCASIONS */}
       <section className="py-28 md:py-36 px-6 md:px-12 bg-cream-deep">
