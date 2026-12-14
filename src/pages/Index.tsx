@@ -8,9 +8,8 @@ import p5 from "@/assets/walnuts.webp";
 import p6 from "@/assets/coffee-beans.webp";
 import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
-import PriceBubble from "@/components/PriceBubble";
 import ScrollStory, { EndTag } from "@/components/ScrollStory";
-import HomeHero, { HeroVariant } from "@/components/HomeHero";
+import HomeHero from "@/components/HomeHero";
 
 
 
@@ -57,8 +56,6 @@ const Index = () => {
     a: t(`faq.${i}.a`),
   }));
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const heroParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("home") : null;
-  const heroVariant = (["a", "b", "c"] as const).find((v) => v === heroParam) as HeroVariant | undefined;
 
   const menuIds = ["donuts", "truffle-roll", "crescents", "peaches", "walnuts", "coffee-beans"];
   const MIN_QTY = 10;
@@ -144,7 +141,7 @@ const Index = () => {
 
 
       {/* NAV */}
-      <header className="fixed top-3 left-3 right-3 md:top-4 md:left-8 md:right-8 z-50 px-5 md:px-8 py-2.5 rounded-full flex items-center justify-between text-white bg-cocoa/90 shadow-[0_10px_30px_-12px_rgba(40,20,10,.5)]">
+      <header className="fixed top-3 left-3 right-3 md:top-4 md:left-8 md:right-8 z-50 px-5 md:px-8 py-2.5 rounded-full flex items-center justify-between text-white bg-[#ec5f8f]/95 shadow-[0_10px_30px_-12px_rgba(150,30,70,.55)]">
         <div className="font-display text-2xl font-black tracking-tight text-white">piacere</div>
         <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-white/90">
           <a href="#menu" className="hover:opacity-70 transition-colors">{t("nav.menu")}</a>
@@ -152,7 +149,7 @@ const Index = () => {
           <a href="#request" className="hover:opacity-70 transition-colors">{t("nav.order")}</a>
         </nav>
         <div className="flex items-center gap-5">
-          <LanguageSwitcher className="text-white/90" />
+          <LanguageSwitcher className="text-white/90" activeClass="text-[#5a1430] font-semibold" />
           <a
             href="https://www.instagram.com/piaceresweets"
             target="_blank"
@@ -165,10 +162,8 @@ const Index = () => {
         </div>
       </header>
 
-      {/* preview of home page designs: ?home=a | b | c */}
-      {heroVariant && (
-        <HomeHero variant={heroVariant} prices={menuIds.map((id, i) => ({ name: items[i].name, price: prices[id] * 10 }))} />
-      )}
+      {/* HOME */}
+      <HomeHero />
 
       {/* BRUNE-STYLE 3D SCROLL STORY */}
       <ScrollStory
@@ -179,44 +174,44 @@ const Index = () => {
       />
 
       {/* ORDER / CONTACT */}
-      <section id="order" className="py-28 md:py-40 px-6 md:px-12 bg-cocoa text-cream">
+      <section id="order" className="py-28 md:py-40 px-6 md:px-12 text-[#5a1430]" style={{ background: "linear-gradient(170deg, #fde3ec 0%, #f7c3d4 50%, #f2a7c0 100%)" }}>
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-rose mb-6">{t("order.kicker")}</p>
+          <div className="min-w-0">
+            <p className="text-xs uppercase tracking-[0.4em] text-[#c2185b] mb-6">{t("order.kicker")}</p>
             <h2 className="font-display text-5xl md:text-6xl leading-tight text-balance">
-              {t("order.title1")} <span className="italic text-rose">piacere</span> {t("order.title2")}
+              {t("order.title1")} <span className="italic text-[#c2185b]">piacere</span> {t("order.title2")}
             </h2>
-            <p className="font-body text-cream/70 mt-8 text-lg leading-relaxed">
+            <p className="font-body text-[#5a1430]/75 mt-8 text-lg leading-relaxed">
               {t("order.body")}
             </p>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-6 min-w-0">
             <a
               href="https://www.instagram.com/piaceresweets"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
+              className="flex items-center gap-5 p-6 rounded-2xl bg-white/35 border border-[#5a1430]/15 hover:border-[#c2185b] hover:bg-white/40 transition-all group"
             >
-              <Instagram className="w-6 h-6 text-rose" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-cream/50">{t("order.ig")}</p>
-                <p className="font-display text-2xl group-hover:text-rose transition-colors">@piaceresweets</p>
+              <Instagram className="w-6 h-6 text-[#c2185b]" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#5a1430]/55">{t("order.ig")}</p>
+                <p className="font-display text-2xl group-hover:text-[#c2185b] transition-colors">@piaceresweets</p>
               </div>
             </a>
             <a
               href="mailto:piaceresweets@hotmail.com"
-              className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
+              className="flex items-center gap-5 p-6 rounded-2xl bg-white/35 border border-[#5a1430]/15 hover:border-[#c2185b] hover:bg-white/40 transition-all group"
             >
-              <Mail className="w-6 h-6 text-rose" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-cream/50">{t("order.email")}</p>
-                <p className="font-display text-2xl group-hover:text-rose transition-colors">piaceresweets@hotmail.com</p>
+              <Mail className="w-6 h-6 text-[#c2185b]" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#5a1430]/55">{t("order.email")}</p>
+                <p className="font-display text-xl md:text-2xl break-all group-hover:text-[#c2185b] transition-colors">piaceresweets@hotmail.com</p>
               </div>
             </a>
-            <div className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20">
-              <MapPin className="w-6 h-6 text-rose" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-cream/50">{t("order.pickup")}</p>
+            <div className="flex items-center gap-5 p-6 rounded-2xl bg-white/35 border border-[#5a1430]/15">
+              <MapPin className="w-6 h-6 text-[#c2185b]" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#5a1430]/55">{t("order.pickup")}</p>
                 <p className="font-display text-2xl">{t("order.pickupVal")}</p>
               </div>
             </div>
@@ -407,14 +402,13 @@ const Index = () => {
 
       {/* FOOTER */}
 
-      <footer className="py-12 px-6 bg-cocoa border-t border-cream/10 text-center">
-        <p className="font-display text-3xl text-cream tracking-wide">piacere</p>
-        <p className="text-[10px] uppercase tracking-[0.4em] text-cream/50 mt-3">
+      <footer className="py-12 px-6 bg-[#ec5f8f] text-center">
+        <p className="font-display text-3xl text-white tracking-wide">piacere</p>
+        <p className="text-[10px] uppercase tracking-[0.4em] text-white/75 mt-3">
           {t("footer.tag")}
         </p>
       </footer>
 
-      <PriceBubble />
     </div>
   );
 };

@@ -425,7 +425,7 @@ export const useLang = () => {
   return ctx;
 };
 
-export const LanguageSwitcher = ({ className = "" }: { className?: string }) => {
+export const LanguageSwitcher = ({ className = "", activeClass = "text-rose" }: { className?: string; activeClass?: string }) => {
   const { lang, setLang } = useLang();
   const langs: { code: Lang; label: string }[] = [
     { code: "en", label: "EN" },
@@ -439,7 +439,7 @@ export const LanguageSwitcher = ({ className = "" }: { className?: string }) => 
           <button
             type="button"
             onClick={() => setLang(l.code)}
-            className={`transition-colors ${lang === l.code ? "text-rose" : "hover:opacity-80"}`}
+            className={`transition-colors ${lang === l.code ? activeClass : "hover:opacity-80"}`}
             aria-label={`Switch language to ${l.label}`}
           >
             {l.label}
