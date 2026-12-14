@@ -302,3 +302,5 @@
   .story-dots button:hover .story-dot-label { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pop-float { animation: none; } }
+/* don't run idle animations for things that are off-screen */
+[data-on="0"] .pop-float, [data-on="0"].tag-swing, [data-on="0"] .tag-swing { animation-play-state: paused; }

@@ -92,7 +92,7 @@ const mixColor = (a: string, b: string, t: number) => {
 };
 
 const PARTICLES =
-  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? 7 : 10;
+  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? 5 : 9;
 
 /* ================================================================== */
 /* engine: a pinned stage whose actors are driven straight from scroll */
@@ -150,7 +150,7 @@ const Stage = ({
   const section = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const actors = useRef(new Set<MutableRefObject<Actor>>());
-  const last = useRef({ t: -1, w: 0, h: 0, hidden: false });
+  const last = useRef({ t: -1, w: 0, h: 0, hidden: false, time: 0 });
 
   const add = useCallback((a: MutableRefObject<Actor>) => {
     actors.current.add(a);
@@ -178,7 +178,19 @@ const Stage = ({
         L.hidden = far;
       }
       if (far) return;
-      const t = clamp(-r.top / Math.max(1, s.offsetHeight - h)) * length;
+      const target = clamp(-r.top / Math.max(1, s.offsetHeight - h)) * length;
+      // Glide toward the scroll position instead of jumping to it. Phones deliver
+      // scroll positions unevenly (especially while flicking); easing the story's
+      // progress hides that, so the motion stays buttery even when input stutters.
+      const now = performance.now();
+      const dt = Math.min(50, now - (L.time || now - 16));
+      L.time = now;
+      let t = target;
+      if (L.t >= 0 && Math.abs(target - L.t) < 1.5) {
+        t = L.t + (target - L.t) * (1 - Math.exp(-dt / 85));
+        if (Math.abs(target - t) < 0.0006) t = target;
+        else requestTick();
+      }
       const resized = w !== L.w || h !== L.h;
       if (t === L.t && !resized) return;
       L.t = t;
@@ -290,6 +302,7 @@ const HangingTag = ({ mode }: { mode: "start" | "end" }) => {
       l = (1 - easeOut(seg(t, 0.05, 0.75))) * -120;
       s = (1 - easeInOut(seg(t, 0.15, 1.15))) * -540;
     }
+    show(lift.current, mode === "end" || t < TAG_END + 0.05);
     set(lift.current, `translate3d(-50%, ${l.toFixed(2)}vh, 0)`);
     set(spin.current, `rotateY(${s.toFixed(1)}deg)`);
     if (hint.current) hint.current.style.opacity = mode === "start" ? String(1 - seg(t, 0, 0.2)) : "0";
@@ -343,7 +356,7 @@ const Intro = ({ sweets }: { sweets: StorySweet[] }) => {
   const root = useRef<HTMLDivElement>(null);
   const word = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLDivElement>(null);
-  const items = useRef<(HTMLDivElement | null)[]>([]);
+  const items = useRef<(HTMLImageElement | null)[]>([]);
   const heroIndex = Math.max(0, sweets.findIndex((s) => s.id === FLAVOURS[0].id));
 
   useActor((f) => {
@@ -357,7 +370,7 @@ const Intro = ({ sweets }: { sweets: StorySweet[] }) => {
     const wordFade = seg(t, 2.7, 3.05);
     set(
       word.current,
-      `translate3d(0, ${((1 - rise) * 55 - burst * 12).toFixed(2)}vh, 0) scale(${(1 + burst * 1.9).toFixed(3)})`,
+      `translate3d(0, ${((1 - rise) * 55 - burst * 18).toFixed(2)}vh, 0)`,
       rise * (1 - wordFade),
     );
     const ti = seg(t, 1.85, 2.2) * (1 - seg(t, 2.45, 2.7));
@@ -425,14 +438,16 @@ const Intro = ({ sweets }: { sweets: StorySweet[] }) => {
       </div>
 
       {sweets.slice(0, 6).map((s, i) => (
-        <div
+        <img
           key={s.id}
           ref={(el) => (items.current[i] = el)}
-          className="absolute left-0 top-0 will-change-transform"
+          src={CUTOUT[s.id] ?? s.img}
+          alt={s.name}
+          decoding="async"
+          draggable={false}
+          className="absolute left-0 top-0 object-contain select-none will-change-transform"
           style={{ opacity: 0 }}
-        >
-          <img src={CUTOUT[s.id] ?? s.img} alt={s.name} decoding="async" draggable={false} className="w-full h-full object-contain select-none" />
-        </div>
+        />
       ))}
 
       <div
@@ -630,7 +645,7 @@ const FlavourChapter = ({
     const popIn = k === 0 ? seg(u, 0.2, 0.28) : easeOutBack(seg(u, 0.06, 0.28));
     set(
       pop.current,
-      `translate3d(0, ${((0.5 - u) * -26).toFixed(1)}px, 70px) rotate(${(-12 + (u - 0.5) * 30).toFixed(1)}deg) scale(${(k === 0 ? 1 : 0.4 + popIn * 0.6).toFixed(3)})`,
+      `translate3d(0, ${((0.5 - u) * -26).toFixed(1)}px, 0) rotate(${(-12 + (u - 0.5) * 30).toFixed(1)}deg) scale(${(k === 0 ? 1 : 0.4 + popIn * 0.6).toFixed(3)})`,
       k === 0 ? popIn : clamp(popIn * 3),
     );
 
@@ -716,7 +731,7 @@ const FlavourChapter = ({
       <div
         ref={card}
         className="absolute left-0 top-0 z-[5] will-change-transform"
-        style={{ transformStyle: "preserve-3d", opacity: 0 }}
+        style={{ opacity: 0 }}
       >
         <InstaCard sweet={sweet} k={k} />
         <div
@@ -941,12 +956,12 @@ const Zooms = ({ chapters }: { chapters: Flavour[] }) => {
       show(roots.current[k], on);
       if (!on) return;
       const side = k % 2 === 0 ? 1 : -1;
-      const s = 0.12 + 22 * Math.pow(z, 2.6);
+      const s = 0.03 + 1.6 * Math.pow(z, 2.6);
       const fromX = side * w * 0.22 * (1 - easeOut(z));
       const fromY = h * 0.25 * (1 - easeOut(z));
       set(
         zooms.current[k],
-        `translate3d(${fromX.toFixed(1)}px, ${fromY.toFixed(1)}px, 0) rotate(${(z * 140).toFixed(1)}deg) scale(${s.toFixed(3)})`,
+        `translate3d(${fromX.toFixed(1)}px, ${fromY.toFixed(1)}px, 0) rotate(${(z * 90).toFixed(1)}deg) scale(${s.toFixed(4)})`,
         1 - seg(t, E, E + 0.05),
       );
       const wash = washes.current[k];
@@ -960,12 +975,12 @@ const Zooms = ({ chapters }: { chapters: Flavour[] }) => {
         return (
           <div key={f.id} ref={(el) => (roots.current[k] = el)} className="absolute inset-0 pointer-events-none z-30" style={{ visibility: "hidden" }}>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div ref={(el) => (zooms.current[k] = el)} className="will-change-transform" style={{ width: "34vmin", height: "34vmin" }}>
+              <div ref={(el) => (zooms.current[k] = el)} className="will-change-transform shrink-0" style={{ width: "140vmax", height: "140vmax" }}>
                 {next ? (
                   <img src={CUTOUT[next.id]} alt="" className="w-full h-full object-contain" />
                 ) : (
                   <div className="w-full h-full rounded-[14%] bg-cocoa flex items-center justify-center shadow-2xl">
-                    <span className="font-display font-black text-cream text-[7vmin] tracking-[-0.05em]">piacere</span>
+                    <span className="font-display font-black text-cream text-[28vmax] tracking-[-0.05em]">piacere</span>
                   </div>
                 )}
               </div>

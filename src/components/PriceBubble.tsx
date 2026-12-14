@@ -102,12 +102,11 @@ const PriceBubble = () => {
         onClick={() => setOpen((v) => !v)}
         aria-label={L.kicker}
         aria-expanded={open}
-        className="group relative flex items-center justify-center w-20 h-20 rounded-full cursor-pointer hover:scale-105 transition-transform duration-300 chocolate-bubble overflow-hidden"
+        className="group relative flex items-center justify-center w-20 h-20 rounded-full cursor-pointer chocolate-bubble overflow-hidden"
         style={{
           boxShadow:
             "0 14px 30px -8px hsl(20 60% 10% / 0.55), inset 0 -6px 12px hsl(15 70% 8% / 0.5), inset 0 4px 8px hsl(30 50% 60% / 0.25)",
           willChange: "transform",
-          transition: "transform 0.6s cubic-bezier(0.4,0,0.2,1), scale 0.3s",
         }}
       >
         {/* Glossy highlight */}
