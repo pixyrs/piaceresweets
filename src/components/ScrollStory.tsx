@@ -8,7 +8,8 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { Bookmark, Heart, MessageCircle, Send } from "lucide-react";
+import { Bookmark, Heart, MessageCircle, Repeat2, Send } from "lucide-react";
+import avatar from "@/assets/piacere-avatar.webp";
 import { useLang } from "@/i18n/LanguageContext";
 import { installScrollTicker, onTick, requestTick, scrollToY } from "@/lib/scrollTicker";
 import cutDonuts from "@/assets/cutouts/donuts.webp";
@@ -229,12 +230,12 @@ const Stage = ({
 const cardLayout = (f: Pick<Frame, "w" | "h" | "mobile">, k: number) => {
   const { w, h, mobile } = f;
   if (mobile) {
-    const cw = Math.max(140, Math.min(w * 0.56, 230, (h * 0.47 - 96) / 1.25));
-    const ch = cw * 1.25 + 86;
+    const cw = Math.max(140, Math.min(w * 0.56, 230, (h * 0.47 - 126) / 1.25));
+    const ch = cw * 1.25 + 126;
     return { cx: w / 2 - cw * 0.06, cy: Math.max(96 + ch * 0.68, h * 0.38), cw, ch };
   }
   const cw = Math.max(200, Math.min(w * 0.24, 330, (h * 0.8 - 150) / 1.25));
-  const ch = cw * 1.25 + 148;
+  const ch = cw * 1.25 + 138;
   const side = FLAVOURS[k]?.split ? 0 : k % 2 === 0 ? 1 : -1;
   return { cx: w / 2 + side * w * 0.19, cy: h * 0.53, cw, ch };
 };
@@ -562,40 +563,62 @@ const ParticleShape = ({ kind, size }: { kind: Particle; size: number }) => {
   }
 };
 
-const InstaCard = ({ sweet, k }: { sweet: StorySweet; k: number }) => {
-  const { t: tr } = useLang();
+/* What the real @piaceresweets posts show (no follower names, only public counts). */
+type PostInfo = { caption?: string; likes?: number; comments?: number; shares?: number; date?: string; slides?: number };
+const POSTS: Record<string, PostInfo> = {
+  "truffle-roll": { caption: "Truffle Roll ✨", likes: 43, shares: 4, date: "1 May" },
+  "coffee-beans": { caption: "✨ Caffe beans ☕", likes: 46, shares: 6, date: "1 May" },
+  peaches: { caption: "Peaches 🍑", likes: 44, comments: 1, shares: 3 },
+  walnuts: { caption: "Walnuts ✨", likes: 59, shares: 14, date: "3 May", slides: 2 },
+  crescents: { likes: 29, shares: 1, date: "24 May" },
+};
+
+const Count = ({ n }: { n?: number }) => (n ? <span className="text-[12px] md:text-[13px] font-semibold tabular-nums">{n}</span> : null);
+
+const InstaCard = ({ sweet }: { sweet: StorySweet; k: number }) => {
+  const post = POSTS[sweet.id] ?? {};
   return (
-    <div className="rounded-[1.1rem] md:rounded-[1.3rem] bg-white p-2 md:p-2.5 shadow-[0_40px_70px_-25px_rgba(30,15,10,.55)] text-[#262626]">
-      <div className="flex items-center gap-2 h-9 md:h-11 px-1">
-        <div className="w-6 h-6 md:w-7 md:h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#f9b14a] via-[#e1306c] to-[#8a3ab9]">
-          <div className="w-full h-full rounded-full bg-cocoa text-cream flex items-center justify-center font-display font-black text-[10px] border-2 border-white">
-            p
-          </div>
-        </div>
-        <span className="font-body font-semibold text-[11px] md:text-xs">piaceresweets</span>
-        <span className="text-[11px] md:text-xs text-[#0095f6] font-semibold font-body">· {tr("story.follow")}</span>
-        <span className="ml-auto tracking-widest text-xs leading-none">···</span>
+    <div className="rounded-[1.1rem] md:rounded-[1.3rem] overflow-hidden bg-[#0c1014] text-[#f5f5f5] shadow-[0_40px_70px_-25px_rgba(30,15,10,.6)] font-body">
+      {/* header */}
+      <div className="flex items-center gap-2.5 h-11 md:h-12 px-3">
+        <img src={avatar} alt="piaceresweets" className="w-7 h-7 md:w-8 md:h-8 rounded-full ring-2 ring-[#3a3f45] ring-offset-1 ring-offset-[#0c1014]" />
+        <span className="font-semibold text-[12px] md:text-[13px]">piaceresweets</span>
+        <span className="ml-auto flex flex-col gap-[4px] items-end" aria-hidden>
+          <span className="block w-4 h-[2px] rounded bg-[#f5f5f5]" />
+          <span className="block w-3 h-[2px] rounded bg-[#f5f5f5]" />
+        </span>
       </div>
+      {/* photo */}
       <a
         href="https://www.instagram.com/piaceresweets"
         target="_blank"
         rel="noreferrer"
-        className="block relative overflow-hidden rounded-md aspect-[4/5] bg-[#eee]"
+        className="block aspect-[4/5] bg-[#1c1f23]"
       >
         <img src={sweet.img} alt={sweet.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/85 text-[9px] uppercase tracking-[0.2em] font-body">
-          N°0{k + 1}
-        </span>
       </a>
-      <div className="flex items-center gap-3 h-[34px] md:h-[38px] px-1">
-        <Heart className="w-[18px] h-[18px] fill-[#ed4956] text-[#ed4956]" />
-        <MessageCircle className="w-[18px] h-[18px]" />
-        <Send className="w-[17px] h-[17px]" />
-        <Bookmark className="w-[18px] h-[18px] ml-auto" />
+      {/* actions */}
+      <div className="relative flex items-center gap-3 h-10 md:h-11 px-3">
+        <span className="flex items-center gap-1"><Heart className="w-[19px] h-[19px]" strokeWidth={2} /><Count n={post.likes} /></span>
+        <span className="flex items-center gap-1"><MessageCircle className="w-[18px] h-[18px]" strokeWidth={2} /><Count n={post.comments} /></span>
+        <Repeat2 className="w-[19px] h-[19px]" strokeWidth={2} />
+        <span className="flex items-center gap-1"><Send className="w-[17px] h-[17px]" strokeWidth={2} /><Count n={post.shares} /></span>
+        {post.slides && (
+          <span className="absolute left-1/2 -translate-x-1/2 top-1 flex gap-1" aria-hidden>
+            {Array.from({ length: post.slides }, (_, i) => (
+              <span key={i} className={`w-1.5 h-1.5 rounded-full ${i ? "bg-[#555]" : "bg-[#5b6cff]"}`} />
+            ))}
+          </span>
+        )}
+        <Bookmark className="w-[18px] h-[18px] ml-auto" strokeWidth={2} />
       </div>
-      <p className="hidden md:block h-[46px] px-1 text-[11px] leading-[1.35] font-body line-clamp-2 overflow-hidden">
-        <b className="font-semibold">piaceresweets</b> {sweet.name} — {sweet.desc}
-      </p>
+      {/* caption + date */}
+      <div className="px-3 pb-3 h-[42px] md:h-[46px]">
+        <p className="text-[12px] md:text-[13px] leading-tight truncate">
+          <b className="font-semibold">piaceresweets</b> {post.caption ?? sweet.name}
+        </p>
+        {post.date && <p className="text-[10px] md:text-[11px] text-[#a8a8a8] mt-1">{post.date}</p>}
+      </div>
     </div>
   );
 };
