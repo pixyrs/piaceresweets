@@ -1,4 +1,5 @@
 import { CSSProperties, ReactNode, RefObject, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useLang } from "@/i18n/LanguageContext";
 
 /* ------------------------------------------------------------------ */
@@ -26,7 +27,9 @@ const useProgress = (ref: RefObject<HTMLElement>) => {
       const total = r.height - vh;
       if (r.bottom < -vh || r.top > vh * 2) return; // off-screen: skip work
       const next = clamp(total > 0 ? -r.top / total : 0);
-      setP((prev) => (Math.abs(prev - next) < 0.0005 ? prev : next));
+      // flushSync: apply the new frame right now, before the browser paints,
+      // so the animation never trails one frame behind the scroll position.
+      flushSync(() => setP((prev) => (Math.abs(prev - next) < 0.0005 ? prev : next)));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
