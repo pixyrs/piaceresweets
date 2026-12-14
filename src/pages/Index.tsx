@@ -1,4 +1,5 @@
-import { ChevronDown, Globe, Instagram, Mail, MapPin } from "lucide-react";
+import { ChevronDown, Flame, Globe, Instagram, Mail, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 import { FormEvent, useEffect, useState } from "react";
 import p1 from "@/assets/pastry-1.webp";
 import p2 from "@/assets/pastry-2.webp";
@@ -24,6 +25,14 @@ const Index = () => {
     { img: p6, name: t("menu.6.name"), desc: t("menu.6.desc") },
   ];
 
+
+  // Arriving with a #hash (e.g. from the game): jump to that section
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  }, []);
 
   // Scroll-reveal observer
   useEffect(() => {
@@ -361,6 +370,25 @@ const Index = () => {
         </div>
       </section>
 
+      {/* GAME CTA */}
+      <section className="px-5 md:px-12 py-14 md:py-20 bg-cream">
+        <Link
+          to="/game"
+          className="group relative mx-auto flex max-w-4xl flex-col items-center gap-5 overflow-hidden rounded-[32px] px-7 py-10 text-center md:flex-row md:gap-10 md:px-12 md:text-left"
+          style={{ background: "linear-gradient(135deg, #f27aa3 0%, #ec5f8f 55%, #d9467a 100%)" }}
+        >
+          <span className="pointer-events-none absolute -right-8 -top-10 text-[160px] leading-none opacity-15 md:text-[220px]">🍩</span>
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/20 text-5xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-12">🍩</span>
+          <span className="flex-1">
+            <span className="block font-display text-3xl font-black text-white md:text-4xl">{t("game.ctaTitle")}</span>
+            <span className="mt-2 block text-white/85 md:text-lg">{t("game.ctaBody")}</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-2 rounded-full bg-[#5a1430] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform group-active:scale-95">
+            <Flame className="h-4 w-4" /> {t("game.ctaBtn")}
+          </span>
+        </Link>
+      </section>
+
       {/* FAQ */}
       <section className="py-28 md:py-36 px-6 md:px-12 bg-cream">
         <div className="max-w-3xl mx-auto">
@@ -407,6 +435,9 @@ const Index = () => {
         <p className="text-[10px] uppercase tracking-[0.4em] text-white/75 mt-3">
           {t("footer.tag")}
         </p>
+        <Link to="/game" className="mt-5 inline-block text-xs font-semibold text-white/90 underline underline-offset-4">
+          🍩 {t("game.title")}
+        </Link>
       </footer>
 
     </div>
