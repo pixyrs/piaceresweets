@@ -138,7 +138,7 @@ export class FlapGame {
     return Math.min(1, n / TOTAL);
   }
   private speed() {
-    return 175 + 175 * this.diff(this.score);
+    return 175 + 125 * this.diff(this.score);
   }
 
   /* ------------------------------------------------------------ */
@@ -147,20 +147,20 @@ export class FlapGame {
 
   private spawn(x: number) {
     const d = this.diff();
-    const gap = 215 - 85 * d;
+    const gap = 215 - 70 * d;
     const amp = 120 + 70 * d;
     const prev = this.sticks.length ? this.sticks[this.sticks.length - 1].gapY : FLOOR / 2;
     // keep consecutive gaps reachable
     const target = FLOOR / 2 + (rand(this.spawned * 3.7 + 1) - 0.5) * 2 * amp;
-    const maxJump = 150 + 40 * d;
+    const maxJump = 150 - 20 * d;
     const gapY = Math.max(gap / 2 + 40, Math.min(FLOOR - gap / 2 - 30, prev + Math.max(-maxJump, Math.min(maxJump, target - prev))));
-    const move = this.spawned >= TOTAL / 2 && rand(this.spawned + 9) > 0.45 ? 26 + 34 * d : 0;
+    const move = this.spawned >= TOTAL / 2 && rand(this.spawned + 9) > 0.45 ? 18 + 26 * d : 0;
     this.sticks.push({ x, gapY, gap, move, seed: this.spawned, passed: false });
     this.spawned++;
   }
 
   private gapAt(s: Stick) {
-    return s.gapY + (s.move ? Math.sin(this.t * 2.2 + s.seed) * s.move : 0);
+    return s.gapY + (s.move ? Math.sin(this.t * 1.6 + s.seed) * s.move : 0);
   }
 
   private burst(x: number, y: number, color: string, n: number, sp = 260) {
