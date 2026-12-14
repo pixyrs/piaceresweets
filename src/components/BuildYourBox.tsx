@@ -84,7 +84,7 @@ const BuildYourBox = ({ sweets, onSend }: Props) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* TRAYS */}
-          <div className="lg:col-span-4 order-2 lg:order-1 bg-cream border border-cocoa/10 shadow-soft p-5 md:p-6">
+          <div className="lg:col-span-4 order-2 lg:order-1 bg-cream rounded-[2rem] border border-cocoa/10 shadow-soft p-5 md:p-6">
             <p className="text-[10px] uppercase tracking-[0.3em] text-cocoa/60 mb-1">{t("box.pick")}</p>
             <p className="font-display italic text-cocoa/50 text-sm mb-5">{t("box.each")}</p>
             <div className="grid grid-cols-3 lg:grid-cols-2 gap-3 md:gap-4">
@@ -93,10 +93,10 @@ const BuildYourBox = ({ sweets, onSend }: Props) => {
                   key={s.id}
                   type="button"
                   onClick={(e) => add(s.id, e.currentTarget.querySelector("img") as HTMLElement)}
-                  className="group flex flex-col items-center gap-2 p-2 md:p-3 bg-cream-deep/70 border border-cocoa/10 hover:border-terracotta active:scale-95 transition-all duration-200"
+                  className="group flex flex-col items-center gap-2 p-2 md:p-3 rounded-2xl bg-cream-deep/70 border border-cocoa/10 hover:border-terracotta active:scale-95 transition-all duration-200"
                   aria-label={`${t("box.add")} ${s.name}`}
                 >
-                  <div className="relative w-full aspect-square overflow-hidden rounded-sm shadow-inner bg-cocoa/5">
+                  <div className="relative w-full aspect-square overflow-hidden rounded-full shadow-soft ring-2 ring-cream bg-cocoa/5">
                     <img
                       src={s.img}
                       alt=""
@@ -119,14 +119,14 @@ const BuildYourBox = ({ sweets, onSend }: Props) => {
           {/* THE BOX */}
           <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center">
             <div
-              className={`relative w-full max-w-md p-4 md:p-5 rounded-md shadow-elegant transition-transform ${shake ? "box-shake" : ""}`}
+              className={`relative w-full max-w-md p-4 md:p-5 rounded-[2rem] shadow-elegant transition-transform ${shake ? "box-shake" : ""}`}
               style={{
                 background: "linear-gradient(145deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)",
                 border: "1px solid hsl(var(--cocoa) / 0.12)",
               }}
             >
               {/* lid label */}
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 bg-cocoa text-cream font-display text-lg tracking-wide shadow-soft z-10">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-cocoa text-cream font-display italic text-lg tracking-wide shadow-soft z-10">
                 piacere
               </div>
               {/* ribbon */}
@@ -173,7 +173,7 @@ const BuildYourBox = ({ sweets, onSend }: Props) => {
           {/* RECEIPT */}
           <div className="lg:col-span-3 order-3 w-full max-w-sm mx-auto lg:max-w-none">
             <div
-              className="relative bg-white text-cocoa px-6 pt-7 pb-8 shadow-soft font-body"
+              className="relative bg-cream text-cocoa px-6 pt-7 pb-8 shadow-soft font-body rounded-t-2xl"
               style={{
                 maskImage:
                   "linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle at 6px 100%, transparent 5px, #000 5.5px) bottom / 12px 10px repeat-x",
@@ -229,7 +229,7 @@ const BuildYourBox = ({ sweets, onSend }: Props) => {
                 type="button"
                 disabled={lines.length === 0}
                 onClick={() => onSend(counts)}
-                className="w-full px-8 py-4 bg-cocoa text-cream text-xs uppercase tracking-[0.3em] hover:bg-terracotta transition-colors duration-500 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full px-8 py-4 rounded-full bg-cocoa text-cream text-xs uppercase tracking-[0.3em] hover:bg-terracotta transition-colors duration-500 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {t("box.send")}
               </button>

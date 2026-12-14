@@ -1,6 +1,5 @@
 import { ChevronDown, Globe, Instagram, Mail, MapPin } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import heroImg from "@/assets/hero-pastries.jpg";
 import p1 from "@/assets/pastry-1.jpg";
 import p2 from "@/assets/pastry-2.jpg";
 import p3 from "@/assets/pastry-3.jpg";
@@ -11,6 +10,7 @@ import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import PriceBubble from "@/components/PriceBubble";
 import BuildYourBox from "@/components/BuildYourBox";
+import OrbitHero from "@/components/OrbitHero";
 
 
 
@@ -166,20 +166,20 @@ const Index = () => {
 
 
       {/* NAV */}
-      <header className="absolute top-0 left-0 right-0 z-20 px-6 md:px-12 py-6 flex items-center justify-between">
-        <div className="font-display text-2xl tracking-wide text-cream">piacere</div>
-        <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-cream/90">
-          <a href="#menu" className="hover:text-cream transition-colors">{t("nav.menu")}</a>
-          <a href="#story" className="hover:text-cream transition-colors">{t("nav.story")}</a>
-          <a href="#request" className="hover:text-cream transition-colors">{t("nav.order")}</a>
+      <header className="absolute top-0 left-0 right-0 z-40 px-6 md:px-12 py-6 flex items-center justify-between">
+        <div className="font-display text-2xl tracking-wide text-cocoa">piacere</div>
+        <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-cocoa/80">
+          <a href="#menu" className="hover:text-terracotta transition-colors">{t("nav.menu")}</a>
+          <a href="#story" className="hover:text-terracotta transition-colors">{t("nav.story")}</a>
+          <a href="#request" className="hover:text-terracotta transition-colors">{t("nav.order")}</a>
         </nav>
         <div className="flex items-center gap-5">
-          <LanguageSwitcher className="text-cream/90" />
+          <LanguageSwitcher className="text-cocoa/80" />
           <a
             href="https://www.instagram.com/piaceresweets"
             target="_blank"
             rel="noreferrer"
-            className="text-cream hover:text-rose transition-colors"
+            className="text-cocoa hover:text-terracotta transition-colors"
             aria-label="Instagram"
           >
             <Instagram className="w-5 h-5" />
@@ -187,35 +187,10 @@ const Index = () => {
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="relative h-[100vh] w-full">
-        <img
-          src={heroImg}
-          alt="Artisan mini pastries by Piacere"
-          width={1536}
-          height={1280}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-cocoa/40 via-cocoa/20 to-cocoa/70" />
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-          <p className="fade-in text-cream/80 text-xs uppercase tracking-[0.4em] mb-6">
-            {t("hero.tag")}
-          </p>
-          <h1 className="fade-up font-display text-cream text-6xl md:text-8xl lg:text-[9rem] leading-[0.95] text-balance max-w-5xl">
-            <span className="italic font-light">{t("hero.title1")}</span> {t("hero.title2")}<br/>
-            <span className="text-rose">{t("hero.title3")}</span>
-          </h1>
-          <p className="fade-in font-display italic text-cream/85 text-xl md:text-2xl mt-8 max-w-xl">
-            {t("hero.sub")}
-          </p>
-          <a
-            href="#request"
-            className="fade-up mt-12 inline-block px-10 py-4 bg-cream text-cocoa text-xs uppercase tracking-[0.3em] hover:bg-rose transition-all duration-500 shadow-elegant"
-          >
-            {t("hero.cta")}
-          </a>
-        </div>
-      </section>
+      {/* HERO — 3D candy orbit */}
+      <OrbitHero
+        sweets={menuIds.map((id, i) => ({ id, img: items[i].img, name: items[i].name, price: prices[id] }))}
+      />
 
       {/* STORY */}
       <section id="story" className="py-28 md:py-40 px-6 md:px-12 bg-gradient-cream">
@@ -248,7 +223,7 @@ const Index = () => {
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-multiply bg-grain" />
 
         {/* hairline editorial frame */}
-        <div className="pointer-events-none absolute inset-6 md:inset-10 border border-cocoa/10" />
+        
 
         <div className="relative max-w-6xl mx-auto">
           {/* Header */}
@@ -284,14 +259,14 @@ const Index = () => {
                   className={`group menu-card ${l.wrap}`}
                   style={{ animationDelay: `${i * 140}ms` }}
                 >
-                  <div className="relative bg-cream-deep p-[1px] border border-cocoa/5 overflow-hidden">
+                  <div className="float-3d relative bg-cream p-2 rounded-[2rem] shadow-elegant overflow-hidden" style={{ animationDelay: `${i * -1.1}s` }}>
                     <img
                       src={item.img}
                       alt={item.name}
                       width={1200}
                       height={900}
                       loading="lazy"
-                      className={`w-full ${l.aspect} object-cover grayscale-[0.15] group-hover:grayscale-0 transition-all duration-[1200ms] ease-out`}
+                      className={`w-full ${l.aspect} object-cover rounded-[1.6rem] group-hover:scale-105 transition-all duration-[1200ms] ease-out`}
                     />
                   </div>
                   {isLast ? (
@@ -347,7 +322,7 @@ const Index = () => {
             {occasions.map((o, i) => (
               <div
                 key={i}
-                className="reveal group p-8 bg-cream border border-cocoa/10 hover:border-rose hover:shadow-elegant transition-all duration-500"
+                className="reveal group p-8 rounded-3xl bg-cream border border-cocoa/10 hover:border-rose hover:shadow-elegant transition-all duration-500"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
                 <div className="font-display italic text-terracotta text-sm mb-3">N°0{i + 1}</div>
@@ -386,7 +361,7 @@ const Index = () => {
               href="https://www.instagram.com/piaceresweets"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-5 p-6 border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
+              className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
             >
               <Instagram className="w-6 h-6 text-rose" />
               <div>
@@ -396,7 +371,7 @@ const Index = () => {
             </a>
             <a
               href="mailto:piaceresweets@hotmail.com"
-              className="flex items-center gap-5 p-6 border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
+              className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20 hover:border-rose hover:bg-cream/5 transition-all group"
             >
               <Mail className="w-6 h-6 text-rose" />
               <div>
@@ -404,7 +379,7 @@ const Index = () => {
                 <p className="font-display text-2xl group-hover:text-rose transition-colors">piaceresweets@hotmail.com</p>
               </div>
             </a>
-            <div className="flex items-center gap-5 p-6 border border-cream/20">
+            <div className="flex items-center gap-5 p-6 rounded-2xl border border-cream/20">
               <MapPin className="w-6 h-6 text-rose" />
               <div>
                 <p className="text-[10px] uppercase tracking-[0.3em] text-cream/50">{t("order.pickup")}</p>
@@ -422,7 +397,7 @@ const Index = () => {
             <p className="text-xs uppercase tracking-[0.4em] text-terracotta mb-4">{t("form.kicker")}</p>
             <h2 className="font-display text-4xl md:text-5xl text-cocoa text-balance">{t("form.title")}</h2>
           </div>
-          <form onSubmit={onSubmit} className="reveal grid grid-cols-1 md:grid-cols-2 gap-5 bg-cream p-8 md:p-10 border border-cocoa/10 shadow-soft">
+          <form onSubmit={onSubmit} className="reveal grid grid-cols-1 md:grid-cols-2 gap-5 bg-cream p-8 md:p-10 rounded-[2rem] border border-cocoa/10 shadow-soft">
             <input
               required
               maxLength={100}
@@ -547,7 +522,7 @@ const Index = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-10 py-4 bg-cocoa text-cream text-xs uppercase tracking-[0.3em] hover:bg-terracotta transition-colors duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-10 py-4 rounded-full bg-cocoa text-cream text-xs uppercase tracking-[0.3em] hover:bg-terracotta transition-colors duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? t("form.sending") : t("form.submit")}
               </button>
