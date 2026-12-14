@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
 
 const Btn = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => (
@@ -41,6 +42,14 @@ const CandyHero = () => {
           <Btn href="#menu" className="bg-white/60 text-[#5a1430] border border-[#5a1430]/15">
             {t("nav.menu")} <ArrowDown className="w-3.5 h-3.5" />
           </Btn>
+          <Link
+            to="/game"
+            className="inline-flex items-center gap-2 pl-2 pr-5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.22em] font-body font-semibold text-white shadow-[0_10px_24px_-10px_rgba(194,24,91,.8)] transition-transform active:scale-95"
+            style={{ background: "linear-gradient(135deg,#f27aa3,#ec5f8f 55%,#d9467a)" }}
+          >
+            <span className="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-lg hero-donut">🍩</span>
+            {t("game.heroBtn")}
+          </Link>
         </div>
       </div>
 

@@ -318,3 +318,8 @@
 .hero-bob { animation: heroBob 2.2s ease-in-out infinite; }
 @keyframes heroBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .hero-bob { animation: none; } }
+
+/* donut on the hero game button: a little hop every few seconds */
+@keyframes heroDonut { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 78% { transform: translateY(-5px) rotate(-20deg); } 86% { transform: translateY(0) rotate(15deg); } }
+.hero-donut { animation: heroDonut 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-donut { animation: none; } }
