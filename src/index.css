@@ -304,3 +304,14 @@
 @media (prefers-reduced-motion: reduce) { .pop-float { animation: none; } }
 /* don't run idle animations for things that are off-screen */
 [data-on="0"] .pop-float, [data-on="0"].tag-swing, [data-on="0"] .tag-swing { animation-play-state: paused; }
+
+/* ---- home hero ---- */
+.hero-float { animation: heroFloat 5s ease-in-out infinite; will-change: transform; }
+@keyframes heroFloat { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+.hero-sway { animation: tagSwing 3.6s ease-in-out infinite; }
+.hero-orbit { animation: heroSpin 28s linear infinite; }
+.hero-counter { animation: heroSpin 28s linear infinite reverse; }
+@keyframes heroSpin { to { transform: rotate(360deg); } }
+.hero-ticker { animation: heroTicker 26s linear infinite; }
+@keyframes heroTicker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hero-float, .hero-sway, .hero-orbit, .hero-counter, .hero-ticker { animation: none; } }

@@ -10,6 +10,7 @@ import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import PriceBubble from "@/components/PriceBubble";
 import ScrollStory, { EndTag } from "@/components/ScrollStory";
+import HomeHero, { HeroVariant } from "@/components/HomeHero";
 
 
 
@@ -56,6 +57,8 @@ const Index = () => {
     a: t(`faq.${i}.a`),
   }));
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const heroParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("home") : null;
+  const heroVariant = (["a", "b", "c"] as const).find((v) => v === heroParam) as HeroVariant | undefined;
 
   const menuIds = ["donuts", "truffle-roll", "crescents", "peaches", "walnuts", "coffee-beans"];
   const MIN_QTY = 10;
@@ -161,6 +164,11 @@ const Index = () => {
           </a>
         </div>
       </header>
+
+      {/* preview of home page designs: ?home=a | b | c */}
+      {heroVariant && (
+        <HomeHero variant={heroVariant} prices={menuIds.map((id, i) => ({ name: items[i].name, price: prices[id] * 10 }))} />
+      )}
 
       {/* BRUNE-STYLE 3D SCROLL STORY */}
       <ScrollStory
