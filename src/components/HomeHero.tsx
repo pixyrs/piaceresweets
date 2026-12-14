@@ -1,10 +1,5 @@
 import { ArrowDown } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
-import cutDonuts from "@/assets/cutouts/donuts.webp";
-import cutTruffle from "@/assets/cutouts/truffle-roll.webp";
-import cutPeaches from "@/assets/cutouts/peaches.webp";
-import cutWalnuts from "@/assets/cutouts/walnuts.webp";
-import cutBeans from "@/assets/cutouts/coffee-beans.webp";
 
 const Btn = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => (
   <a
@@ -20,13 +15,6 @@ const Btn = ({ href, children, className = "" }: { href: string; children: React
 /* ---------------------------------------------------------------- */
 const CandyHero = () => {
   const { t } = useLang();
-  const floats = [
-    { src: cutPeaches, cls: "left-[6%] top-[72%] w-[28vw] md:left-[56%] md:top-[56%] md:w-[13vw]", d: "0s" },
-    { src: cutDonuts, cls: "right-[5%] top-[69%] w-[31vw] md:right-[6%] md:top-[50%] md:w-[15vw]", d: "-1.2s" },
-    { src: cutTruffle, cls: "left-[40%] top-[80%] w-[20vw] md:left-[72%] md:top-[72%] md:w-[9vw]", d: "-2.1s" },
-    { src: cutBeans, cls: "hidden md:block md:left-[60%] md:top-[28%] md:w-[6vw]", d: "-0.6s" },
-    { src: cutWalnuts, cls: "hidden md:block md:left-[84%] md:top-[30%] md:w-[7vw]", d: "-1.7s" },
-  ];
   return (
     <section className="relative h-[100svh] min-h-[620px] overflow-hidden" style={{ background: "radial-gradient(120% 80% at 70% 10%, #fde3ec 0%, #f7c3d4 45%, #f2a7c0 100%)" }}>
       {/* hanging tag */}
@@ -40,12 +28,12 @@ const CandyHero = () => {
         </div>
       </div>
 
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-16 pb-[10vh] md:pb-0 md:max-w-[56vw]">
+      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-16 md:max-w-[70vw]">
         <p className="font-body text-[10px] md:text-xs uppercase tracking-[0.35em] text-[#c2185b]">{t("hero.tag")}</p>
-        <h1 className="font-display font-black text-[#c2185b] leading-[0.82] tracking-[-0.06em] text-[27vw] md:text-[12vw] -ml-1 md:-ml-2 mt-2">
+        <h1 className="font-display font-black text-[#c2185b] leading-[0.82] tracking-[-0.06em] text-[27vw] md:text-[15vw] -ml-1 md:-ml-2 mt-2">
           piacere
         </h1>
-        <p className="font-display font-bold text-[#5a1430] text-2xl md:text-4xl leading-tight mt-3 md:mt-4 max-w-md">
+        <p className="font-display font-bold text-[#5a1430] text-2xl md:text-4xl leading-tight mt-3 md:mt-4 max-w-md md:max-w-2xl">
           {t("hero.title1")} {t("hero.title2")} <span className="italic font-medium">{t("hero.title3")}</span>
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
@@ -56,9 +44,9 @@ const CandyHero = () => {
         </div>
       </div>
 
-      {floats.map((f, i) => (
-        <img key={i} src={f.src} alt="" className={`absolute ${f.cls} hero-float pointer-events-none`} style={{ animationDelay: f.d }} />
-      ))}
+      <p className="absolute inset-x-0 bottom-[calc(2rem+100vh-100dvh)] text-center font-body text-[10px] uppercase tracking-[0.35em] text-[#5a1430]/60 hero-bob">
+        {t("story.scroll")} ↓
+      </p>
     </section>
   );
 };

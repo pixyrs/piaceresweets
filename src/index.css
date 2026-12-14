@@ -315,3 +315,6 @@
 .hero-ticker { animation: heroTicker 26s linear infinite; }
 @keyframes heroTicker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .hero-float, .hero-sway, .hero-orbit, .hero-counter, .hero-ticker { animation: none; } }
+.hero-bob { animation: heroBob 2.2s ease-in-out infinite; }
+@keyframes heroBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .hero-bob { animation: none; } }

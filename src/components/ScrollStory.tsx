@@ -242,8 +242,8 @@ const cardLayout = (f: Pick<Frame, "w" | "h" | "mobile">, k: number) => {
 /* where the sweet that pops out of the card sits (centre + size), stage px */
 const popoutLayout = (f: Pick<Frame, "w" | "h" | "mobile">, k: number) => {
   const c = cardLayout(f, k);
-  const size = c.cw * 0.7;
-  return { x: c.cx + c.cw * 0.5 + c.cw * 0.16 - size / 2, y: c.cy - c.ch / 2 - c.ch * 0.18 + size / 2, size };
+  const size = c.cw * 0.46;
+  return { x: c.cx + c.cw * 0.5 + c.cw * 0.1 - size / 2, y: c.cy - c.ch / 2 - c.ch * 0.09 + size / 2, size };
 };
 
 /* ================================================================== */
@@ -387,7 +387,7 @@ const Intro = ({ sweets }: { sweets: StorySweet[] }) => {
     set(text.current, `translate3d(0, ${((1 - ti) * 24).toFixed(1)}px, 0)`, ti);
 
     const spots = mobile ? DROP_MOBILE : DROP_DESKTOP;
-    const base = mobile ? Math.min(w * 0.27, 130) : Math.min(w * 0.13, 210, h * 0.25);
+    const base = mobile ? Math.min(w * 0.2, 92) : Math.min(w * 0.085, 130, h * 0.16);
     const hero = popoutLayout(f, 0);
     const heroHandover = seg(t, fStart(0) + FL * 0.2, fStart(0) + FL * 0.28);
     sweets.slice(0, 6).forEach((s, i) => {
@@ -769,7 +769,7 @@ const FlavourChapter = ({
         <div
           ref={pop}
           className="absolute pointer-events-none will-change-transform"
-          style={{ width: "70%", right: "-16%", top: "-18%", opacity: 0 }}
+          style={{ width: "46%", right: "-10%", top: "-9%", opacity: 0 }}
         >
           <div className="pop-float">
             <img src={CUTOUT[sweet.id] ?? sweet.img} alt="" decoding="async" draggable={false} className="w-full h-auto select-none" />
@@ -954,8 +954,8 @@ const BoxChapter = ({ sweets, total }: { sweets: StorySweet[]; total: number }) 
               ref={(el) => (drops.current[i] = el)}
               src={CUTOUT[s.id] ?? s.img}
               alt=""
-              className="absolute w-[34%] will-change-transform"
-              style={{ left: `${6 + (i % 3) * 27}%`, top: `${i < 3 ? 22 : 30}%`, opacity: 0 }}
+              className="absolute w-[24%] will-change-transform"
+              style={{ left: `${12 + (i % 3) * 26}%`, top: `${i < 3 ? 26 : 33}%`, opacity: 0 }}
             />
           ))}
           <div
@@ -1009,7 +1009,10 @@ const Zooms = ({ chapters }: { chapters: Flavour[] }) => {
             <div className="absolute inset-0 flex items-center justify-center">
               <div ref={(el) => (zooms.current[k] = el)} className="will-change-transform shrink-0" style={{ width: "140vmax", height: "140vmax" }}>
                 {next ? (
-                  <img src={CUTOUT[next.id]} alt="" className="w-full h-full object-contain" />
+                  <div
+                    className="w-full h-full rounded-full"
+                    style={{ background: `radial-gradient(circle at 35% 30%, ${next.bg} 0%, ${next.ink} 75%)` }}
+                  />
                 ) : (
                   <div className="w-full h-full rounded-[14%] bg-cocoa flex items-center justify-center shadow-2xl">
                     <span className="font-display font-black text-cream text-[28vmax] tracking-[-0.05em]">piacere</span>
