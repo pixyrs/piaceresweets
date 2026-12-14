@@ -277,4 +277,28 @@
 }
 .tag-swing { animation: tagSwing 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tag-swing { animation: none; } }
-html { scroll-behavior: smooth; }
+@media (pointer: coarse) { html { scroll-behavior: smooth; } }
+
+/* ---- scroll story ---- */
+.pop-float { animation: popFloat 4.5s ease-in-out infinite; will-change: transform; }
+@keyframes popFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+.story-dot {
+  display: block; width: 7px; height: 7px; border-radius: 999px;
+  background: rgba(42, 26, 19, 0.25); transition: transform .3s, background-color .3s;
+}
+.story-dot-label {
+  position: absolute; right: 18px; white-space: nowrap; pointer-events: none;
+  font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: rgba(42, 26, 19, .8);
+  opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s;
+}
+.story-dots [data-active="1"] .story-dot { background: #2a1a13; transform: scale(1.45); }
+.story-dots[data-dark="1"] .story-dot { background: rgba(236, 217, 191, .3); }
+.story-dots[data-dark="1"] [data-active="1"] .story-dot { background: #ecd9bf; }
+.story-dots[data-dark="1"] .story-dot-label { color: #ecd9bf; }
+@media (hover: hover) {
+  .story-dots button:hover .story-dot-label { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pop-float { animation: none; } }
