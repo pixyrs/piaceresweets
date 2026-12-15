@@ -278,16 +278,14 @@ const TagShape = ({ small = false }: { small?: boolean }) => {
           >
             {/* punched hole */}
             <div className="mt-3 w-3 h-3 rounded-full" style={{ background: back ? "rgba(194,24,91,.18)" : "rgba(255,255,255,.35)" }} />
-            <div
-              className="flex-1 flex items-center justify-center font-display font-black tracking-tight"
-              style={{
-                writingMode: "vertical-rl",
-                transform: "rotate(180deg)",
-                fontSize: small ? 34 : 42,
-                color: ink,
-              }}
-            >
-              {back ? "sweets" : "piacere"}
+            <div className="relative flex-1 w-full">
+              <img
+                src={back ? logoPink : logoWhite}
+                alt={back ? "" : "Piacere Sweets"}
+                draggable={false}
+                className="absolute left-1/2 top-1/2 max-w-none h-auto select-none"
+                style={{ width: small ? 132 : 158, transform: "translate(-50%,-50%) rotate(-90deg)" }}
+              />
             </div>
             <div className="mb-3 text-[7px] uppercase tracking-[0.3em] font-body" style={{ color: ink, opacity: 0.6 }}>
               handmade

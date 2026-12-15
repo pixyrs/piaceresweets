@@ -2,6 +2,7 @@ import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
 import logoPink from "@/assets/logo-pink.webp";
+import logoWhite from "@/assets/logo-white.webp";
 
 const Btn = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => (
   <a
@@ -24,8 +25,8 @@ const CandyHero = () => {
         <div className="mx-auto w-px h-[58px] md:h-[22vh] bg-[#c2185b]/40" />
         <div className="w-[64px] h-[118px] md:w-[86px] md:h-[158px] rounded-md flex flex-col items-center shadow-[0_24px_40px_-18px_rgba(150,30,70,.6)]" style={{ background: "linear-gradient(160deg,#f27aa3,#ec5f8f 55%,#d9467a)" }}>
           <div className="mt-2 w-2.5 h-2.5 rounded-full bg-white/35" />
-          <div className="flex-1 flex items-center justify-center font-display font-black text-[#fff6f8] text-2xl md:text-3xl" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>
-            piacere
+          <div className="relative flex-1 w-full">
+            <img src={logoWhite} alt="" draggable={false} className="absolute left-1/2 top-1/2 max-w-none h-auto w-[96px] md:w-[132px] select-none" style={{ transform: "translate(-50%,-50%) rotate(-90deg)" }} />
           </div>
         </div>
       </div>
