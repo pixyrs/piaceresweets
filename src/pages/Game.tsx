@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Flame, Trophy } from "lucide-react";
 import { FlapGame, type Phase, type Result } from "@/game/flap";
+import { claimPrize, type Prize } from "@/game/prize";
 import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 const BEST_KEY = "piacere-flap-best";
@@ -20,6 +21,7 @@ const Game = () => {
   const gameRef = useRef<FlapGame | null>(null);
   const [phase, setPhase] = useState<Phase>("ready");
   const [result, setResult] = useState<Result | null>(null);
+  const [prize, setPrize] = useState<Prize | null>(null);
   const [best, setBest] = useState(readBest);
   const [newBest, setNewBest] = useState(false);
   const overAt = useRef(0);
@@ -33,6 +35,7 @@ const Game = () => {
         if (r) {
           overAt.current = performance.now();
           setResult(r);
+          if (r.won) setPrize(claimPrize());
           const prev = readBest();
           if (r.score > prev) {
             try {
@@ -146,6 +149,17 @@ const Game = () => {
                 <div className="text-[11px] uppercase tracking-wider opacity-70">{t("game.kcal")}</div>
               </div>
             </div>
+
+            {result.won && prize && (
+              <div className="mt-5 rounded-2xl p-4 text-white" style={{ background: "linear-gradient(135deg,#f27aa3,#ec5f8f 55%,#d9467a)" }}>
+                <div className="font-display text-xl font-black">{t("game.prizeTitle")}</div>
+                <p className="mt-1.5 text-sm text-white/90">{t("game.prizeBody")}</p>
+                <div className="mt-3 inline-block rounded-xl bg-white/20 px-4 py-2">
+                  <span className="text-[10px] uppercase tracking-wider opacity-80">{t("game.prizeCode")}</span>
+                  <div className="font-mono text-lg font-bold tracking-wider">{prize.code}</div>
+                </div>
+              </div>
+            )}
 
             {!result.won && (
               <div className="mt-4">

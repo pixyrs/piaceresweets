@@ -8,6 +8,10 @@ const translations: Record<Lang, Dict> = {
   en: {
     "game.title": "Piacere Flap",
     "game.heroBtn": "Play the game",
+    "game.prizeTitle": "Your prize: extra cookies!",
+    "game.prizeBody": "We'll add extra cookies to your next order as a gift. Your code is saved on this phone and goes with your order automatically.",
+    "game.prizeCode": "Your code",
+    "form.bonus": "Game winner! Extra cookies come with this order as a gift.",
     "game.tagline": "While you wait for your sweets, here's something to burn those calories.",
     "game.tap": "Tap to fly",
     "game.start": "Play",
@@ -159,6 +163,10 @@ const translations: Record<Lang, Dict> = {
   sq: {
     "game.title": "Piacere Flap",
     "game.heroBtn": "Luaj lojën",
+    "game.prizeTitle": "Shpërblimi yt: biskota shtesë!",
+    "game.prizeBody": "Do të shtojmë biskota shtesë si dhuratë në porosinë tënde të radhës. Kodi ruhet në këtë telefon dhe shkon automatikisht me porosinë.",
+    "game.prizeCode": "Kodi yt",
+    "form.bonus": "Fitues i lojës! Me këtë porosi merr biskota shtesë si dhuratë.",
     "game.tagline": "Ndërsa pret ëmbëlsirat, ja diçka për të djegur kaloritë.",
     "game.tap": "Prek për të fluturuar",
     "game.start": "Luaj",
@@ -310,6 +318,10 @@ const translations: Record<Lang, Dict> = {
   sr: {
     "game.title": "Piacere Flap",
     "game.heroBtn": "Igraj igricu",
+    "game.prizeTitle": "Tvoja nagrada: dodatni kolačići!",
+    "game.prizeBody": "Dodaćemo ti dodatne kolačiće na poklon uz sledeću porudžbinu. Kod je sačuvan na ovom telefonu i automatski ide uz porudžbinu.",
+    "game.prizeCode": "Tvoj kod",
+    "form.bonus": "Pobednik igrice! Uz ovu porudžbinu dobijaš dodatne kolačiće na poklon.",
     "game.tagline": "Dok čekaš svoje slatkiše, evo nečeg da sagoriš te kalorije.",
     "game.tap": "Dodirni da letiš",
     "game.start": "Igraj",

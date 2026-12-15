@@ -12,6 +12,7 @@ import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 import ScrollStory, { EndTag } from "@/components/ScrollStory";
 import HomeHero from "@/components/HomeHero";
 import logoWhite from "@/assets/logo-white.webp";
+import { getPrize, prizeNote, spendPrize, type Prize } from "@/game/prize";
 
 
 
@@ -82,6 +83,8 @@ const Index = () => {
     Object.fromEntries(menuIds.map((id) => [id, 0])),
   );
   const [submitting, setSubmitting] = useState(false);
+  const [prize, setPrize] = useState<Prize | null>(null);
+  useEffect(() => setPrize(getPrize()), []);
   const [feedback, setFeedback] = useState<{ kind: "success" | "error"; text: string } | null>(null);
 
   const bump = (id: string, delta: number) =>
@@ -120,7 +123,7 @@ const Index = () => {
           phone: form.phone,
           occasion: form.occasion,
           pickup_date: form.date,
-          message: form.message,
+          message: prize ? `${form.message.slice(0, 1000 - prizeNote(prize).length - 2)}\n\n${prizeNote(prize)}`.trim() : form.message,
           items: selected,
         },
       });
@@ -134,6 +137,10 @@ const Index = () => {
         }
       } else {
         setFeedback({ kind: "success", text: t("form.success") });
+        if (prize) {
+          spendPrize();
+          setPrize(null);
+        }
         setForm({ name: "", email: "", phone: "", occasion: "", date: "", message: "" });
         setQuantities(Object.fromEntries(menuIds.map((id) => [id, 0])));
       }
@@ -353,6 +360,15 @@ const Index = () => {
                     {feedback.text}
                   </div>
                 )}
+              </div>
+            )}
+
+            {prize && (
+              <div className="md:col-span-2 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-body text-white" style={{ background: "linear-gradient(135deg,#f27aa3,#ec5f8f 55%,#d9467a)" }}>
+                <span className="text-2xl leading-none">🎁</span>
+                <span>
+                  <b className="font-semibold">{t("form.bonus")}</b> <span className="opacity-80">({prize.code})</span>
+                </span>
               </div>
             )}
 
