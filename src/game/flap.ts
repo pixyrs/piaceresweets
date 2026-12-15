@@ -18,7 +18,7 @@ type Bit = { x: number; y: number; vx: number; vy: number; life: number; color: 
 const H = 640;
 const FLOOR = H - 64;
 const R = 21; // donut radius
-const TOTAL = 40; // sticks to the finish
+const TOTAL = 100; // sticks to the finish (10 levels)
 const STICK_W = 66;
 const GRAVITY = 1750;
 const FLAP = -540;
@@ -137,13 +137,13 @@ export class FlapGame {
 
   /* difficulty 0 → 1 as you approach the finish */
   private get level() {
-    return Math.min(3, Math.floor(this.score / 10));
+    return Math.min(9, Math.floor(this.score / 10));
   }
   private diff(n = this.spawned) {
     return Math.min(1, n / TOTAL);
   }
   private speed() {
-    return 175 + 125 * this.diff(this.score);
+    return 175 + 175 * this.diff(this.score);
   }
 
   /* ------------------------------------------------------------ */
@@ -152,14 +152,14 @@ export class FlapGame {
 
   private spawn(x: number) {
     const d = this.diff();
-    const gap = 215 - 70 * d;
-    const amp = 120 + 70 * d;
+    const gap = 215 - 85 * d;
+    const amp = 120 + 80 * d;
     const prev = this.sticks.length ? this.sticks[this.sticks.length - 1].gapY : FLOOR / 2;
     // keep consecutive gaps reachable
     const target = FLOOR / 2 + (rand(this.spawned * 3.7 + 1) - 0.5) * 2 * amp;
-    const maxJump = 150 - 20 * d;
+    const maxJump = 150 - 15 * d;
     const gapY = Math.max(gap / 2 + 40, Math.min(FLOOR - gap / 2 - 30, prev + Math.max(-maxJump, Math.min(maxJump, target - prev))));
-    const move = this.spawned >= TOTAL / 2 && rand(this.spawned + 9) > 0.45 ? 18 + 26 * d : 0;
+    const move = this.spawned >= 30 && rand(this.spawned + 9) > 0.75 - 0.4 * d ? 16 + 28 * d : 0;
     this.sticks.push({ x, gapY, gap, move, seed: this.spawned, passed: false });
     this.spawned++;
   }
@@ -243,7 +243,7 @@ export class FlapGame {
     this.sticks = this.sticks.filter((s) => s.x > -STICK_W - 20);
 
     // spawn ahead
-    const spacing = 300 - 75 * this.diff();
+    const spacing = 300 - 80 * this.diff();
     if (this.spawned === 0) this.spawn(Math.min(this.W + 40, this.px + 460));
     const lastX = this.sticks.length ? this.sticks[this.sticks.length - 1].x : -Infinity;
     if (this.spawned < TOTAL && this.sticks.length && lastX < this.W + 40) this.spawn(lastX + spacing);
