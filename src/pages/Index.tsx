@@ -11,6 +11,7 @@ import { LanguageSwitcher, useLang } from "@/i18n/LanguageContext";
 
 import ScrollStory, { EndTag } from "@/components/ScrollStory";
 import HomeHero from "@/components/HomeHero";
+import logoWhite from "@/assets/logo-white.webp";
 
 
 
@@ -145,13 +146,13 @@ const Index = () => {
 
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-clip">
+    <div id="top" className="min-h-screen bg-background text-foreground overflow-x-clip">
       
 
 
       {/* NAV */}
       <header className="fixed top-3 left-3 right-3 md:top-4 md:left-8 md:right-8 z-50 px-5 md:px-8 py-2.5 rounded-full flex items-center justify-between text-white bg-[#ec5f8f]/95 shadow-[0_10px_30px_-12px_rgba(150,30,70,.55)]">
-        <div className="font-display text-2xl font-black tracking-tight text-white">piacere</div>
+        <a href="#top" aria-label="Piacere Sweets"><img src={logoWhite} alt="Piacere Sweets" className="h-11 md:h-12 w-auto -my-1" /></a>
         <nav className="hidden md:flex gap-10 text-xs uppercase tracking-[0.25em] text-white/90">
           <a href="#menu" className="hover:opacity-70 transition-colors">{t("nav.menu")}</a>
           <a href="#story" className="hover:opacity-70 transition-colors">{t("nav.story")}</a>
@@ -431,7 +432,7 @@ const Index = () => {
       {/* FOOTER */}
 
       <footer className="py-12 px-6 bg-[#ec5f8f] text-center">
-        <p className="font-display text-3xl text-white tracking-wide">piacere</p>
+        <img src={logoWhite} alt="Piacere Sweets" className="mx-auto w-[200px] md:w-[240px] h-auto" loading="lazy" />
         <p className="text-[10px] uppercase tracking-[0.4em] text-white/75 mt-3">
           {t("footer.tag")}
         </p>

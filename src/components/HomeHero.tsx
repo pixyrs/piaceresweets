@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
+import logoPink from "@/assets/logo-pink.webp";
 
 const Btn = ({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) => (
   <a
@@ -30,9 +31,9 @@ const CandyHero = () => {
       </div>
 
       <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-16 md:max-w-[70vw]">
-        <p className="font-body text-[10px] md:text-xs uppercase tracking-[0.35em] text-[#c2185b]">{t("hero.tag")}</p>
-        <h1 className="font-display font-black text-[#c2185b] leading-[0.82] tracking-[-0.06em] text-[27vw] md:text-[15vw] -ml-1 md:-ml-2 mt-2">
-          piacere
+        <p className="font-body text-[10px] md:text-xs uppercase tracking-[0.35em] text-[#c2185b] max-w-[64vw] md:max-w-none">{t("hero.tag")}</p>
+        <h1 className="mt-3 md:mt-4 -ml-2 md:-ml-3">
+          <img src={logoPink} alt="Piacere Sweets" className="w-[82vw] max-w-[460px] md:w-[40vw] md:max-w-[620px] h-auto" fetchPriority="high" />
         </h1>
         <p className="font-display font-bold text-[#5a1430] text-2xl md:text-4xl leading-tight mt-3 md:mt-4 max-w-md md:max-w-2xl">
           {t("hero.title1")} {t("hero.title2")} <span className="italic font-medium">{t("hero.title3")}</span>

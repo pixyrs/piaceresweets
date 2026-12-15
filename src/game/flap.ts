@@ -1,11 +1,16 @@
 /**
  * Piacere Flap: a donut flies through chocolate sticks to reach the box.
- * Everything is drawn with canvas shapes (crisp at any size, nothing to load).
+ * Everything is drawn with canvas shapes, except the logo on the finish box.
  * The world uses a fixed height of 640 units; width follows the screen.
  */
 
 export type Phase = "ready" | "playing" | "over" | "won";
 export type Result = { score: number; kcal: number; progress: number; won: boolean };
+
+import logoUrl from "@/assets/logo-white.webp";
+
+const logo = typeof Image !== "undefined" ? new Image() : null;
+if (logo) logo.src = logoUrl;
 
 type Stick = { x: number; gapY: number; gap: number; move: number; seed: number; passed: boolean };
 type Bit = { x: number; y: number; vx: number; vy: number; life: number; color: string; r: number };
@@ -484,12 +489,16 @@ export class FlapGame {
     c.beginPath();
     c.roundRect(x, y, w, h, [4, 4, 14, 14]);
     c.fill();
-    c.fillStyle = "#ec5f8f";
-    c.fillRect(x + w / 2 - 9, y, 18, h);
-    c.fillStyle = "#fbeef2";
-    c.font = "900 30px 'Inter Tight', system-ui, sans-serif";
-    c.textAlign = "center";
-    c.fillText("piacere", x + w / 2, y + h * 0.62);
+    if (logo?.complete && logo.naturalWidth) {
+      const lw = 128;
+      const lh = (lw * logo.naturalHeight) / logo.naturalWidth;
+      c.drawImage(logo, x + (w - lw) / 2, y + (h - lh) / 2 + 4, lw, lh);
+    } else {
+      c.fillStyle = "#fbeef2";
+      c.font = "900 30px 'Inter Tight', system-ui, sans-serif";
+      c.textAlign = "center";
+      c.fillText("piacere", x + w / 2, y + h * 0.62);
+    }
     // bow
     c.fillStyle = "#ec5f8f";
     c.beginPath();

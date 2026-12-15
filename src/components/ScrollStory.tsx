@@ -10,6 +10,8 @@ import {
 } from "react";
 import { Bookmark, Heart, MessageCircle, Repeat2, Send } from "lucide-react";
 import avatar from "@/assets/piacere-avatar.webp";
+import logoPink from "@/assets/logo-pink.webp";
+import logoWhite from "@/assets/logo-white.webp";
 import { useLang } from "@/i18n/LanguageContext";
 import { installScrollTicker, onTick, requestTick, scrollToY } from "@/lib/scrollTicker";
 import cutDonuts from "@/assets/cutouts/donuts.webp";
@@ -442,9 +444,7 @@ const Intro = ({ sweets }: { sweets: StorySweet[] }) => {
         className="absolute inset-x-0 flex justify-center pointer-events-none z-[4] will-change-transform"
         style={{ top: "auto", bottom: "calc(4vh + 100vh - 100dvh)" }}
       >
-        <span className="font-display font-black text-cocoa leading-[0.8] tracking-[-0.065em] select-none text-[25vw] md:text-[23vw]">
-          piacere
-        </span>
+        <img src={logoPink} alt="Piacere Sweets" className="select-none w-[78vw] md:w-[44vw] max-w-[760px] h-auto" draggable={false} />
       </div>
 
       {sweets.slice(0, 6).map((s, i) => (
@@ -910,7 +910,7 @@ const BoxChapter = ({ sweets, total }: { sweets: StorySweet[]; total: number }) 
           <div className="h-2.5 rounded-full bg-[#2a1a13] shadow-md relative z-10" />
           <div className="overflow-hidden -mt-1 mx-2">
             <div ref={paper} className="bg-white text-[#2a1a13] font-body px-4 pt-4 pb-3 will-change-transform">
-              <p className="font-display font-black text-lg leading-none">piacere</p>
+              <img src={logoPink} alt="Piacere Sweets" className="w-[96px] h-auto -ml-1" />
               <p className="text-[8px] uppercase tracking-[0.25em] opacity-50 mt-1">{tr("story.handmade")}</p>
               <div className="border-t border-dashed border-black/20 my-2" />
               {sweets.slice(0, 4).map((s) => (
@@ -962,7 +962,7 @@ const BoxChapter = ({ sweets, total }: { sweets: StorySweet[]; total: number }) 
             className="absolute inset-x-0 bottom-[6%] h-[50%] flex items-center justify-center"
             style={{ background: "linear-gradient(#5a3424,#45291d)", clipPath: "polygon(0 0,100% 0,94% 100%,6% 100%)" }}
           >
-            <span className="font-display font-black text-cream text-4xl md:text-5xl tracking-[-0.05em]">piacere</span>
+            <img src={logoWhite} alt="Piacere Sweets" className="w-[62%] h-auto" draggable={false} />
           </div>
           <div className="absolute inset-x-0 top-[44%] h-[3%] rounded-full" style={{ background: "#6b3f2c" }} />
           <div className="absolute inset-x-[10%] -bottom-[2%] h-[8%] rounded-[50%] bg-black/20 -z-10" />
@@ -1015,7 +1015,7 @@ const Zooms = ({ chapters }: { chapters: Flavour[] }) => {
                   />
                 ) : (
                   <div className="w-full h-full rounded-[14%] bg-cocoa flex items-center justify-center shadow-2xl">
-                    <span className="font-display font-black text-cream text-[28vmax] tracking-[-0.05em]">piacere</span>
+                    <img src={logoWhite} alt="" className="w-[62%] h-auto" draggable={false} />
                   </div>
                 )}
               </div>
